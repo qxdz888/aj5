@@ -486,6 +486,7 @@
 
     /* 单个卡片样式 */
     .card {
+      position: relative;        /* 角标绝对定位基准：修复不 hover 时新款/热销角标跑位到页面外 */
       background: #1a1a1a;       /* 卡片背景色 */
       border-radius: 16px;       /* 圆角 */
       overflow: hidden;          /* 图片超出部分隐藏 */
@@ -589,6 +590,85 @@
       font-size: 11px;
       color: #888;
     }
+
+    /* 款名前的类目标签（老板 2026-11-21）：沿用原类目标签外观，点击直接切到该类目 */
+    .card-title-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .card-title-line .card-name { margin: 0; }
+    .card-cat-link {
+      display: inline-flex; align-items: center; flex: 0 0 auto;
+      padding: 2px 8px; border-radius: 10px;
+      background: rgba(255, 255, 255, .1); color: #b9bec7;
+      font-size: 11px; font-weight: 500; line-height: 16px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .card-cat-link:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+    body.layout-shelf .card-cat-link,
+    body.layout-list .card-cat-link { background: rgba(22, 24, 29, .06); color: #4b5563; }
+    body.layout-shelf .card-cat-link:hover,
+    body.layout-list .card-cat-link:hover { background: rgba(22, 24, 29, .12); color: #111827; }
+
+    /* 尺码可选图入口（老板 2026-11-21）：顶替原卡片底部类目，点击后打开详情并定位尺码网格 */
+    .card-size-entry {
+      display: inline-flex !important;
+      align-items: center; gap: 5px;
+      margin: 9px 0 0 !important;
+      padding: 4px 10px !important;
+      border: 1px solid rgba(22, 119, 255, .35) !important;
+      border-radius: 12px;
+      background: rgba(22, 119, 255, .08) !important;
+      color: #1677ff !important;
+      font-size: 11px; font-weight: 500; line-height: 1.3;
+      cursor: pointer;
+      -webkit-appearance: none; appearance: none;
+    }
+    .card-size-entry::before { content: "▦"; font-size: 12px; line-height: 1; }
+    .card-size-entry:active { transform: scale(.96); }
+
+    /* 卡片内尺码可选图（老板 2026-11-21：按截图把尺码格直接铺在卡片上，码数在上、状态在下） */
+    /* 卡片内尺码区（老板 2026-11-21 改：去标题、底色跟主页走、单码可点进详情） */
+    .card-sizes {
+      margin: 10px 0 0; padding: 0;
+      background: transparent; border: 0; border-radius: 0;
+    }
+    .card-sizes .szg-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+    .card-sizes .szg-cell {
+      box-sizing: border-box; min-width: 0; height: 36px;
+      border: 1px solid #55595f; border-radius: 4px; background: #242529;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .card-sizes .szg-cell:hover { border-color: #ff0036; background: #2e3036; }
+    .card-sizes .szg-cell .szg-code { font-size: 11px; font-weight: 600; line-height: 1.1; color: #f2f3f5; white-space: nowrap; }
+    .card-sizes .szg-cell .szg-state { font-size: 8px; line-height: 1.1; margin-top: 2px; white-space: nowrap; }
+    .card-sizes .szg-cell.szg-stock .szg-state { color: #6fd39c; }
+    .card-sizes .szg-cell.szg-call .szg-state { color: #e0b86a; }
+    .card-sizes .szg-cell.szg-none {
+      border-style: dashed; border-color: #3d4148; background: #202125; opacity: .55;
+    }
+    .card-sizes .szg-cell.szg-none .szg-code,
+    .card-sizes .szg-cell.szg-none .szg-state { color: #9aa4b2; }
+    .card-sizes .szg-cell.szg-none:hover { border-color: #3d4148; background: #202125; }
+    .card-sizes .szg-note {
+      font-size: 10px; color: #9aa4b2; padding: 5px 6px;
+      border: 1px dashed #3d4148; border-radius: 4px; background: #202125;
+    }
+    /* 货架版 / 清单版是浅色主题，格子恢复浅底深字 */
+    body.layout-shelf .card-sizes .szg-cell,
+    body.layout-list .card-sizes .szg-cell { background: #FFFFFF; border-color: #C7CDD6; }
+    body.layout-shelf .card-sizes .szg-cell:hover,
+    body.layout-list .card-sizes .szg-cell:hover { border-color: #ff0036; background: #fff5f7; }
+    body.layout-shelf .card-sizes .szg-cell .szg-code,
+    body.layout-list .card-sizes .szg-cell .szg-code { color: #1B1B1F; }
+    body.layout-shelf .card-sizes .szg-cell.szg-stock .szg-state,
+    body.layout-list .card-sizes .szg-cell.szg-stock .szg-state { color: #2F6B4E; }
+    body.layout-shelf .card-sizes .szg-cell.szg-call .szg-state,
+    body.layout-list .card-sizes .szg-cell.szg-call .szg-state { color: #7A5C24; }
+    body.layout-shelf .card-sizes .szg-cell.szg-none,
+    body.layout-list .card-sizes .szg-cell.szg-none { border-color: #B9C6D6; background: #F4F7FB; opacity: .55; }
+    body.layout-shelf .card-sizes .szg-cell.szg-none .szg-code,
+    body.layout-list .card-sizes .szg-cell.szg-none .szg-code,
+    body.layout-shelf .card-sizes .szg-cell.szg-none .szg-state,
+    body.layout-list .card-sizes .szg-cell.szg-none .szg-state { color: #1D4E89; }
 
     /* ============================
        C. 卡片下方的咨询购买按钮
@@ -2786,19 +2866,41 @@
 
     /* ==== UI-VARIANTS PATCH CSS END ==== */
 
-  /* 新款角标（数据层 sync.py 标记 isNew）：全版式可见、绝对定位于右上角，避免与左上角一口价角标重叠 */
+  /* 新款角标（老板 2026-11-21 口径）：右上角三角形，淘宝红，加大一档，文字常显 */
   .card-badge--new {
-    display: inline-flex !important;
-    position: absolute !important; right: 8px; top: 8px; left: auto !important; z-index: 3;
-    align-items: center;
-    height: 18px; padding: 0 6px; margin: 0;
-    border-radius: 4px;
-    font-size: 10px; font-weight: 600; line-height: 1;
-    color: #fff !important; background: #1677ff !important;
+    display: block !important;
+    position: absolute !important; right: 0 !important; top: 0 !important; left: auto !important;
+    z-index: 6;
+    box-sizing: border-box;
+    width: 72px; height: 72px;
+    margin: 0; padding: 0;
+    border: 0; border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    overflow: hidden !important;
+    pointer-events: none;
   }
-  body.festival-mode .card-badge--new {
-    color: #2b1a00 !important; background: #ffd666 !important;
+  .card-badge--new::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: #ff0036;              /* 淘宝红 */
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
   }
+  .card-badge--new .corner-text {
+    position: absolute; right: 2px; top: 13px;
+    width: 64px;
+    font-style: normal;
+    text-align: center;
+    color: #fff !important;
+    font-size: 16px; font-weight: 800; line-height: 1;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    transform: rotate(45deg);
+    transform-origin: center center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  }
+  body.festival-mode .card-badge--new::before { background: #ff0036; }
+  body.festival-mode .card-badge--new .corner-text { color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
   /* 热销角标：红底白字，节日模式保持红色（更醒目） */
   .card-badge--topsell {
     display: inline-flex !important;
@@ -2816,6 +2918,26 @@
     margin-left: 8px; vertical-align: middle;
     height: 20px; font-size: 11px;
   }
+  /* 详情页弹窗里的新款角标恢复 chip 形态，避免被卡片三角形样式拉成 56px 大方块 */
+  .detail-panel .card-badge--new {
+    position: static !important;
+    display: inline-flex !important;
+    width: auto !important; height: 20px !important;
+    margin: 0 0 0 8px !important; padding: 0 6px !important;
+    border-radius: 4px !important;
+    background: #ff0036 !important;
+    overflow: visible !important;
+    pointer-events: auto;
+    vertical-align: middle;
+  }
+  .detail-panel .card-badge--new::before { content: none !important; }
+  .detail-panel .card-badge--new .corner-text {
+    position: static !important; width: auto !important;
+    transform: none !important; letter-spacing: 0;
+    text-shadow: none;
+  }
+  body.festival-mode .detail-panel .card-badge--new { background: #ff0036 !important; }
+  body.festival-mode .detail-panel .card-badge--new .corner-text { color: #fff !important; }
     /* AJ5 SIZE GRID PATCH CSS START */
     /* 尺码网格：三态只读展示。必须放 style 结束标签 前压过前面同特异性 @media 规则 */
     .modal-sizes { margin: 14px 0 6px; display: none; }
@@ -2836,6 +2958,9 @@
     .modal-sizes .szg-cell.szg-none .szg-code { color: #1D4E89; opacity: .55; }
     .modal-sizes .szg-cell.szg-none .szg-state { color: #1D4E89; opacity: .55; }
     .modal-sizes .szg-extra { font-size: 11px; font-weight: 500; color: #6B7280; margin-top: 8px; }
+    /* 从卡片点某个码进来时，弹窗里对应格子高亮（老板 2026-11-21：单码可单独进入） */
+    .modal-sizes .szg-cell.szg-picked { border-color: #ff0036 !important; box-shadow: 0 0 0 2px rgba(255, 0, 54, .22); }
+    .modal-sizes .szg-cell.szg-picked .szg-code { color: #ff0036 !important; }
     .modal-sizes .szg-note { font-size: 12px; color: #6B7280; padding: 10px 12px; border: 1px dashed #C7CDD6; border-radius: 6px; }
     /* <=360px 降级 4 列两行；!important 压过基础 8 列规则、自动换行 */
     @media (max-width: 360px) {
@@ -2933,16 +3058,7 @@
     </div>
   </div>
 
-  <!-- Banner 横幅区 -->
-  <section class="banner">
-    <div class="banner-content">
-      <!-- 可修改 Banner 标题 -->
-      <h1 class="banner-title">潮流鞋款展示</h1>
-      <!-- 可修改 Banner 副标题 -->
-      <p class="banner-subtitle">精选 Nike & 乔一 系列</p>
-    </div>
-  </section>
-
+  <!-- Banner 横幅区：老板 2026-11-21 要求去掉，保留节日横幅 #festivalBanner 不动 -->
   <!-- 分类标题（会随筛选动态变化） -->
   <div class="section-header">
     <p class="section-title">全部鞋款</p>
@@ -3118,11 +3234,67 @@
     const shoes = [
   {
     "id": 12,
-    "name": "8819黑白",
+    "name": "2688黑镜银",
     "category": "adidas",
     "topCategory": "aj",
     "subCategory": "adidas",
     "imgIndex": 12,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/2688%E9%BB%91%E9%95%9C%E9%93%B6-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/2688%E9%BB%91%E9%95%9C%E9%93%B6-169.webp",
+    "mtime": 1795241783.7111902,
+    "badge": "new"
+  },
+  {
+    "id": 13,
+    "name": "2688黑镜红",
+    "category": "adidas",
+    "topCategory": "aj",
+    "subCategory": "adidas",
+    "imgIndex": 13,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/2688%E9%BB%91%E9%95%9C%E7%BA%A2-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/2688%E9%BB%91%E9%95%9C%E7%BA%A2-169.webp",
+    "mtime": 1795241783.6466517,
+    "badge": "new"
+  },
+  {
+    "id": 14,
+    "name": "2688黑镜白",
+    "category": "adidas",
+    "topCategory": "aj",
+    "subCategory": "adidas",
+    "imgIndex": 14,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/2688%E9%BB%91%E9%95%9C%E7%99%BD-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/2688%E9%BB%91%E9%95%9C%E7%99%BD-169.webp",
+    "mtime": 1795241783.6356397,
+    "badge": "new"
+  },
+  {
+    "id": 15,
+    "name": "2688黑镜兰",
+    "category": "adidas",
+    "topCategory": "aj",
+    "subCategory": "adidas",
+    "imgIndex": 15,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/2688%E9%BB%91%E9%95%9C%E5%85%B0-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/2688%E9%BB%91%E9%95%9C%E5%85%B0-169.webp",
+    "mtime": 1795241783.6271887,
+    "badge": "new"
+  },
+  {
+    "id": 16,
+    "name": "8819黑白",
+    "category": "adidas",
+    "topCategory": "aj",
+    "subCategory": "adidas",
+    "imgIndex": 16,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E9%BB%91%E7%99%BD-169.webp",
@@ -3131,12 +3303,12 @@
     "badge": "new"
   },
   {
-    "id": 13,
+    "id": 17,
     "name": "8819白银",
     "category": "adidas",
     "topCategory": "aj",
     "subCategory": "adidas",
-    "imgIndex": 13,
+    "imgIndex": 17,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E7%99%BD%E9%93%B6-169.webp",
@@ -3145,12 +3317,12 @@
     "badge": "new"
   },
   {
-    "id": 14,
+    "id": 18,
     "name": "8819蜜桃粉",
     "category": "adidas",
     "topCategory": "aj",
     "subCategory": "adidas",
-    "imgIndex": 14,
+    "imgIndex": 18,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E8%9C%9C%E6%A1%83%E7%B2%89-169.webp",
@@ -3159,12 +3331,12 @@
     "badge": "new"
   },
   {
-    "id": 15,
+    "id": 19,
     "name": "8819格子粉",
     "category": "adidas",
     "topCategory": "aj",
     "subCategory": "adidas",
-    "imgIndex": 15,
+    "imgIndex": 19,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E6%A0%BC%E5%AD%90%E7%B2%89-169.webp",
@@ -3173,12 +3345,12 @@
     "badge": "new"
   },
   {
-    "id": 16,
+    "id": 20,
     "name": "8009春暖花开",
     "category": "adidas",
     "topCategory": "aj",
     "subCategory": "adidas",
-    "imgIndex": 16,
+    "imgIndex": 20,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8009%E6%98%A5%E6%9A%96%E8%8A%B1%E5%BC%80-169.webp",
@@ -3187,40 +3359,12 @@
     "badge": "new"
   },
   {
-    "id": 36,
-    "name": "2688黑白",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 36,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/2688%E9%BB%91%E7%99%BD-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/2688%E9%BB%91%E7%99%BD-169.webp",
-    "mtime": 1790000223.743369,
-    "badge": "new"
-  },
-  {
-    "id": 37,
-    "name": "2688粉白",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 37,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/2688%E7%B2%89%E7%99%BD-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/2688%E7%B2%89%E7%99%BD-169.webp",
-    "mtime": 1790000223.2330532,
-    "badge": "new"
-  },
-  {
-    "id": 40,
+    "id": 44,
     "name": "LV白蓝水泥",
     "category": "lv",
     "topCategory": "aj",
     "subCategory": "lv",
-    "imgIndex": 40,
+    "imgIndex": 44,
     "price": "189元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/lv/LV%E7%99%BD%E8%93%9D%E6%B0%B4%E6%B3%A5-189.webp",
@@ -3229,12 +3373,12 @@
     "badge": "new"
   },
   {
-    "id": 41,
+    "id": 45,
     "name": "LV白粉",
     "category": "lv",
     "topCategory": "aj",
     "subCategory": "lv",
-    "imgIndex": 41,
+    "imgIndex": 45,
     "price": "189元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/lv/LV%E7%99%BD%E7%B2%89-189.webp",
@@ -3243,12 +3387,12 @@
     "badge": "new"
   },
   {
-    "id": 52,
+    "id": 56,
     "name": "228湖人",
     "category": "nk高帮",
     "topCategory": "aj",
     "subCategory": "nk高帮",
-    "imgIndex": 52,
+    "imgIndex": 56,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/228%E6%B9%96%E4%BA%BA-169.webp",
@@ -3257,12 +3401,12 @@
     "badge": "new"
   },
   {
-    "id": 55,
+    "id": 59,
     "name": "333皇家黑蓝",
     "category": "nk高帮",
     "topCategory": "aj",
     "subCategory": "nk高帮",
-    "imgIndex": 55,
+    "imgIndex": 59,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/333%E7%9A%87%E5%AE%B6%E9%BB%91%E8%93%9D-169.webp",
@@ -3271,12 +3415,12 @@
     "badge": "new"
   },
   {
-    "id": 90,
+    "id": 94,
     "name": "FK009黑白红",
     "category": "wans",
     "topCategory": "aj",
     "subCategory": "wans",
-    "imgIndex": 90,
+    "imgIndex": 94,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/wans/FK009%E9%BB%91%E7%99%BD%E7%BA%A2-159.webp",
@@ -3285,26 +3429,12 @@
     "badge": "new"
   },
   {
-    "id": 91,
-    "name": "z008闪电白黑",
-    "category": "wans",
-    "topCategory": "aj",
-    "subCategory": "wans",
-    "imgIndex": 91,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/wans/z008%E9%97%AA%E7%94%B5%E7%99%BD%E9%BB%91-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/wans/z008%E9%97%AA%E7%94%B5%E7%99%BD%E9%BB%91-169.webp",
-    "mtime": 1790000257.7879727,
-    "badge": "new"
-  },
-  {
-    "id": 105,
+    "id": 109,
     "name": "2868草莓奶昔棉",
     "category": "乔一",
     "topCategory": "aj",
     "subCategory": "乔一",
-    "imgIndex": 105,
+    "imgIndex": 109,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/2868%E8%8D%89%E8%8E%93%E5%A5%B6%E6%98%94%E6%A3%89-159.webp",
@@ -3313,12 +3443,12 @@
     "badge": "new"
   },
   {
-    "id": 106,
+    "id": 110,
     "name": "8828静海之蓝棉",
     "category": "乔一",
     "topCategory": "aj",
     "subCategory": "乔一",
-    "imgIndex": 106,
+    "imgIndex": 110,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/8828%E9%9D%99%E6%B5%B7%E4%B9%8B%E8%93%9D%E6%A3%89-169.webp",
@@ -3327,12 +3457,12 @@
     "badge": "new"
   },
   {
-    "id": 107,
+    "id": 111,
     "name": "8828酷影黑棉",
     "category": "乔一",
     "topCategory": "aj",
     "subCategory": "乔一",
-    "imgIndex": 107,
+    "imgIndex": 111,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/8828%E9%85%B7%E5%BD%B1%E9%BB%91%E6%A3%89-159.webp",
@@ -3341,12 +3471,12 @@
     "badge": "new"
   },
   {
-    "id": 108,
+    "id": 112,
     "name": "2868黑金人棉",
     "category": "乔一",
     "topCategory": "aj",
     "subCategory": "乔一",
-    "imgIndex": 108,
+    "imgIndex": 112,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/2868%E9%BB%91%E9%87%91%E4%BA%BA%E6%A3%89-169.webp",
@@ -3355,12 +3485,12 @@
     "badge": "new"
   },
   {
-    "id": 109,
+    "id": 113,
     "name": "2868蓝赤棉",
     "category": "乔一",
     "topCategory": "aj",
     "subCategory": "乔一",
-    "imgIndex": 109,
+    "imgIndex": 113,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/2868%E8%93%9D%E8%B5%A4%E6%A3%89-169.webp",
@@ -3369,12 +3499,12 @@
     "badge": "new"
   },
   {
-    "id": 110,
+    "id": 114,
     "name": "2868多巴胺棉",
     "category": "乔一",
     "topCategory": "aj",
     "subCategory": "乔一",
-    "imgIndex": 110,
+    "imgIndex": 114,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/2868%E5%A4%9A%E5%B7%B4%E8%83%BA%E6%A3%89-169.webp",
@@ -3383,180 +3513,292 @@
     "badge": "new"
   },
   {
-    "id": 111,
-    "name": "j806深蓝世纪",
-    "category": "乔一",
+    "id": 22,
+    "name": "8819黑色",
+    "category": "adidas",
     "topCategory": "aj",
-    "subCategory": "乔一",
-    "imgIndex": 111,
-    "price": "159元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/j806%E6%B7%B1%E8%93%9D%E4%B8%96%E7%BA%AA-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/j806%E6%B7%B1%E8%93%9D%E4%B8%96%E7%BA%AA-159.webp",
-    "mtime": 1794619512.473008,
-    "badge": "new"
-  },
-  {
-    "id": 112,
-    "name": "FK006心中有你",
-    "category": "乔一",
-    "topCategory": "aj",
-    "subCategory": "乔一",
-    "imgIndex": 112,
-    "price": "159元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/FK006%E5%BF%83%E4%B8%AD%E6%9C%89%E4%BD%A0-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/FK006%E5%BF%83%E4%B8%AD%E6%9C%89%E4%BD%A0-159.webp",
-    "mtime": 1794619512.4123285,
-    "badge": "new"
-  },
-  {
-    "id": 113,
-    "name": "6615白云粉",
-    "category": "乔一",
-    "topCategory": "aj",
-    "subCategory": "乔一",
-    "imgIndex": 113,
-    "price": "159元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/6615%E7%99%BD%E4%BA%91%E7%B2%89-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/6615%E7%99%BD%E4%BA%91%E7%B2%89-159.webp",
-    "mtime": 1794619512.278783,
-    "badge": "new"
-  },
-  {
-    "id": 114,
-    "name": "8902海盐樱桃棉",
-    "category": "乔一",
-    "topCategory": "aj",
-    "subCategory": "乔一",
-    "imgIndex": 114,
-    "price": "159元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/8902%E6%B5%B7%E7%9B%90%E6%A8%B1%E6%A1%83%E6%A3%89-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/8902%E6%B5%B7%E7%9B%90%E6%A8%B1%E6%A1%83%E6%A3%89-159.webp",
-    "mtime": 1794619512.2677839,
-    "badge": "new"
-  },
-  {
-    "id": 115,
-    "name": "8902校园风棉",
-    "category": "乔一",
-    "topCategory": "aj",
-    "subCategory": "乔一",
-    "imgIndex": 115,
-    "price": "159元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/8902%E6%A0%A1%E5%9B%AD%E9%A3%8E%E6%A3%89-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/8902%E6%A0%A1%E5%9B%AD%E9%A3%8E%E6%A3%89-159.webp",
-    "mtime": 1794619512.1884937,
-    "badge": "new"
-  },
-  {
-    "id": 116,
-    "name": "2509刘德华同款",
-    "category": "乔一",
-    "topCategory": "aj",
-    "subCategory": "乔一",
-    "imgIndex": 116,
-    "price": "159元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/2509%E5%88%98%E5%BE%B7%E5%8D%8E%E5%90%8C%E6%AC%BE-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/2509%E5%88%98%E5%BE%B7%E5%8D%8E%E5%90%8C%E6%AC%BE-159.webp",
-    "mtime": 1791286706.7567277,
-    "badge": "new"
-  },
-  {
-    "id": 201,
-    "name": "8902暗夜棉",
-    "category": "乔一",
-    "topCategory": "aj",
-    "subCategory": "乔一",
-    "imgIndex": 201,
-    "price": "159元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/8902%E6%9A%97%E5%A4%9C%E6%A3%89-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/8902%E6%9A%97%E5%A4%9C%E6%A3%89-159.webp",
-    "mtime": 1779852559.2641053,
-    "badge": "new"
-  },
-  {
-    "id": 263,
-    "name": "228湖人",
-    "category": "aj",
-    "topCategory": "aj",
-    "subCategory": "",
-    "imgIndex": 263,
+    "subCategory": "adidas",
+    "imgIndex": 22,
     "price": "169元",
     "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/228%E6%B9%96%E4%BA%BA-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/228%E6%B9%96%E4%BA%BA-169.webp",
-    "mtime": 1793951741.6303742,
-    "badge": "new"
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E9%BB%91%E8%89%B2-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E9%BB%91%E8%89%B2-169.webp",
+    "mtime": 1790000233.4694574,
+    "badge": "hot"
   },
   {
-    "id": 304,
-    "name": "鸿26110",
-    "category": "鸿b",
-    "topCategory": "鸿b",
-    "subCategory": "",
-    "imgIndex": 304,
-    "price": "179元",
+    "id": 25,
+    "name": "8819白黑金",
+    "category": "adidas",
+    "topCategory": "aj",
+    "subCategory": "adidas",
+    "imgIndex": 25,
+    "price": "169元",
     "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E9%B8%BFb/%E9%B8%BF26110-179.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/%E9%B8%BFb/%E9%B8%BF26110-179.webp",
-    "mtime": 1791880838.685809,
-    "badge": "new"
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E7%99%BD%E9%BB%91%E9%87%91-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E7%99%BD%E9%BB%91%E9%87%91-169.webp",
+    "mtime": 1790000231.8192978,
+    "badge": "hot"
   },
   {
-    "id": 305,
-    "name": "鸿89116",
-    "category": "鸿b",
-    "topCategory": "鸿b",
-    "subCategory": "",
-    "imgIndex": 305,
+    "id": 33,
+    "name": "8819三叶草",
+    "category": "adidas",
+    "topCategory": "aj",
+    "subCategory": "adidas",
+    "imgIndex": 33,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E4%B8%89%E5%8F%B6%E8%8D%89-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E4%B8%89%E5%8F%B6%E8%8D%89-169.webp",
+    "mtime": 1790000227.5842788,
+    "badge": "hot"
+  },
+  {
+    "id": 35,
+    "name": "8009白黑",
+    "category": "adidas",
+    "topCategory": "aj",
+    "subCategory": "adidas",
+    "imgIndex": 35,
     "price": "159元",
     "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E9%B8%BFb/%E9%B8%BF89116-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/%E9%B8%BFb/%E9%B8%BF89116-159.webp",
-    "mtime": 1791880838.6400301,
-    "badge": "new"
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8009%E7%99%BD%E9%BB%91-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8009%E7%99%BD%E9%BB%91-159.webp",
+    "mtime": 1790000226.545587,
+    "badge": "hot"
   },
   {
-    "id": 306,
-    "name": "鸿26086-1",
-    "category": "鸿b",
-    "topCategory": "鸿b",
-    "subCategory": "",
-    "imgIndex": 306,
-    "price": "139元",
+    "id": 52,
+    "name": "lv灰水泥",
+    "category": "lv",
+    "topCategory": "aj",
+    "subCategory": "lv",
+    "imgIndex": 52,
+    "price": "169元",
     "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E9%B8%BFb/%E9%B8%BF26086-1-139.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/%E9%B8%BFb/%E9%B8%BF26086-1-139.webp",
-    "mtime": 1791880838.6310327,
-    "badge": "new"
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/lv/lv%E7%81%B0%E6%B0%B4%E6%B3%A5-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/lv/lv%E7%81%B0%E6%B0%B4%E6%B3%A5-169.webp",
+    "mtime": 1789984018.340934,
+    "badge": "hot"
   },
   {
-    "id": 307,
-    "name": "鸿26056",
-    "category": "鸿b",
-    "topCategory": "鸿b",
-    "subCategory": "",
-    "imgIndex": 307,
+    "id": 70,
+    "name": "333白黑联名",
+    "category": "nk高帮",
+    "topCategory": "aj",
+    "subCategory": "nk高帮",
+    "imgIndex": 70,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/333%E7%99%BD%E9%BB%91%E8%81%94%E5%90%8D-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/nk%E9%AB%98%E5%B8%AE/333%E7%99%BD%E9%BB%91%E8%81%94%E5%90%8D-169.webp",
+    "mtime": 1789984023.339033,
+    "badge": "hot"
+  },
+  {
+    "id": 76,
+    "name": "23002黑酒红",
+    "category": "nk高帮",
+    "topCategory": "aj",
+    "subCategory": "nk高帮",
+    "imgIndex": 76,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/23002%E9%BB%91%E9%85%92%E7%BA%A2-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/nk%E9%AB%98%E5%B8%AE/23002%E9%BB%91%E9%85%92%E7%BA%A2-169.webp",
+    "mtime": 1789984021.3136072,
+    "badge": "hot"
+  },
+  {
+    "id": 78,
+    "name": "23002黑白",
+    "category": "nk高帮",
+    "topCategory": "aj",
+    "subCategory": "nk高帮",
+    "imgIndex": 78,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/23002%E9%BB%91%E7%99%BD-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/nk%E9%AB%98%E5%B8%AE/23002%E9%BB%91%E7%99%BD-169.webp",
+    "mtime": 1789984020.778063,
+    "badge": "hot"
+  },
+  {
+    "id": 79,
+    "name": "23002白兰",
+    "category": "nk高帮",
+    "topCategory": "aj",
+    "subCategory": "nk高帮",
+    "imgIndex": 79,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/23002%E7%99%BD%E5%85%B0-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/nk%E9%AB%98%E5%B8%AE/23002%E7%99%BD%E5%85%B0-169.webp",
+    "mtime": 1789984020.5099926,
+    "badge": "hot"
+  },
+  {
+    "id": 80,
+    "name": "228白黑蓝",
+    "category": "nk高帮",
+    "topCategory": "aj",
+    "subCategory": "nk高帮",
+    "imgIndex": 80,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/228%E7%99%BD%E9%BB%91%E8%93%9D-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/nk%E9%AB%98%E5%B8%AE/228%E7%99%BD%E9%BB%91%E8%93%9D-169.webp",
+    "mtime": 1789984020.2254338,
+    "badge": "hot"
+  },
+  {
+    "id": 82,
+    "name": "203黑白",
+    "category": "puma",
+    "topCategory": "aj",
+    "subCategory": "puma",
+    "imgIndex": 82,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/puma/203%E9%BB%91%E7%99%BD-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/puma/203%E9%BB%91%E7%99%BD-169.webp",
+    "mtime": 1794312657.4769173,
+    "badge": "hot"
+  },
+  {
+    "id": 103,
+    "name": "2421深蓝LV",
+    "category": "wans",
+    "topCategory": "aj",
+    "subCategory": "wans",
+    "imgIndex": 103,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/wans/2421%E6%B7%B1%E8%93%9DLV-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/wans/2421%E6%B7%B1%E8%93%9DLV-169.webp",
+    "mtime": 1790000255.676974,
+    "badge": "hot"
+  },
+  {
+    "id": 126,
+    "name": "m518蓝生胶",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 126,
     "price": "159元",
     "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E9%B8%BFb/%E9%B8%BF26056-159.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/%E9%B8%BFb/%E9%B8%BF26056-159.webp",
-    "mtime": 1791880838.59351,
-    "badge": "new"
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/m518%E8%93%9D%E7%94%9F%E8%83%B6-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/m518%E8%93%9D%E7%94%9F%E8%83%B6-159.webp",
+    "mtime": 1789984053.801241,
+    "badge": "hot"
   },
   {
-    "id": 42,
+    "id": 136,
+    "name": "fs58黑白",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 136,
+    "price": "129元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/fs58%E9%BB%91%E7%99%BD-129.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/fs58%E9%BB%91%E7%99%BD-129.webp",
+    "mtime": 1789984051.181561,
+    "badge": "hot"
+  },
+  {
+    "id": 137,
+    "name": "fs58酒红",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 137,
+    "price": "129元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/fs58%E9%85%92%E7%BA%A2-129.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/fs58%E9%85%92%E7%BA%A2-129.webp",
+    "mtime": 1789984050.9232714,
+    "badge": "hot"
+  },
+  {
+    "id": 150,
+    "name": "8901黑蓝脚趾",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 150,
+    "price": "159元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/8901%E9%BB%91%E8%93%9D%E8%84%9A%E8%B6%BE-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/8901%E9%BB%91%E8%93%9D%E8%84%9A%E8%B6%BE-159.webp",
+    "mtime": 1789984047.4499469,
+    "badge": "hot"
+  },
+  {
+    "id": 154,
+    "name": "858白兰红",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 154,
+    "price": "159元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/858%E7%99%BD%E5%85%B0%E7%BA%A2-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/858%E7%99%BD%E5%85%B0%E7%BA%A2-159.webp",
+    "mtime": 1789984046.4165764,
+    "badge": "hot"
+  },
+  {
+    "id": 155,
+    "name": "6601海盐之星",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 155,
+    "price": "159元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/6601%E6%B5%B7%E7%9B%90%E4%B9%8B%E6%98%9F-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/6601%E6%B5%B7%E7%9B%90%E4%B9%8B%E6%98%9F-159.webp",
+    "mtime": 1789984046.135296,
+    "badge": "hot"
+  },
+  {
+    "id": 161,
+    "name": "618北卡蓝",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 161,
+    "price": "159元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/618%E5%8C%97%E5%8D%A1%E8%93%9D-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/618%E5%8C%97%E5%8D%A1%E8%93%9D-159.webp",
+    "mtime": 1789984044.5021744,
+    "badge": "hot"
+  },
+  {
+    "id": 181,
+    "name": "23001黑酒红",
+    "category": "乔一",
+    "topCategory": "aj",
+    "subCategory": "乔一",
+    "imgIndex": 181,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/23001%E9%BB%91%E9%85%92%E7%BA%A2-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/23001%E9%BB%91%E9%85%92%E7%BA%A2-169.webp",
+    "mtime": 1789984039.188273,
+    "badge": "hot"
+  },
+  {
+    "id": 46,
     "name": "2503米蓝红",
     "category": "lv",
     "topCategory": "aj",
     "subCategory": "lv",
-    "imgIndex": 42,
+    "imgIndex": 46,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/lv/2503%E7%B1%B3%E8%93%9D%E7%BA%A2-159.webp",
@@ -3565,12 +3807,12 @@
     "badge": ""
   },
   {
-    "id": 53,
+    "id": 57,
     "name": "31003黑蓝红",
     "category": "nk高帮",
     "topCategory": "aj",
     "subCategory": "nk高帮",
-    "imgIndex": 53,
+    "imgIndex": 57,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/nk%E9%AB%98%E5%B8%AE/31003%E9%BB%91%E8%93%9D%E7%BA%A2-169.webp",
@@ -3579,18 +3821,88 @@
     "badge": ""
   },
   {
-    "id": 92,
+    "id": 95,
+    "name": "z008闪电白黑",
+    "category": "wans",
+    "topCategory": "aj",
+    "subCategory": "wans",
+    "imgIndex": 95,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/wans/z008%E9%97%AA%E7%94%B5%E7%99%BD%E9%BB%91-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/wans/z008%E9%97%AA%E7%94%B5%E7%99%BD%E9%BB%91-169.webp",
+    "mtime": 1790000257.7879727,
+    "badge": ""
+  },
+  {
+    "id": 96,
     "name": "a03黑方格",
     "category": "wans",
     "topCategory": "aj",
     "subCategory": "wans",
-    "imgIndex": 92,
+    "imgIndex": 96,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/wans/a03%E9%BB%91%E6%96%B9%E6%A0%BC-169.webp",
     "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/wans/a03%E9%BB%91%E6%96%B9%E6%A0%BC-169.webp",
     "mtime": 1790000257.5309713,
     "badge": ""
+  },
+  {
+    "id": 267,
+    "name": "228湖人",
+    "category": "aj",
+    "topCategory": "aj",
+    "subCategory": "",
+    "imgIndex": 267,
+    "price": "169元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/228%E6%B9%96%E4%BA%BA-169.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/228%E6%B9%96%E4%BA%BA-169.webp",
+    "mtime": 1793951741.6303742,
+    "badge": "new"
+  },
+  {
+    "id": 308,
+    "name": "鸿26110",
+    "category": "鸿b",
+    "topCategory": "鸿b",
+    "subCategory": "",
+    "imgIndex": 308,
+    "price": "179元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E9%B8%BFb/%E9%B8%BF26110-179.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/%E9%B8%BFb/%E9%B8%BF26110-179.webp",
+    "mtime": 1791880838.685809,
+    "badge": "new"
+  },
+  {
+    "id": 309,
+    "name": "鸿89116",
+    "category": "鸿b",
+    "topCategory": "鸿b",
+    "subCategory": "",
+    "imgIndex": 309,
+    "price": "159元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E9%B8%BFb/%E9%B8%BF89116-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/%E9%B8%BFb/%E9%B8%BF89116-159.webp",
+    "mtime": 1791880838.6400301,
+    "badge": "new"
+  },
+  {
+    "id": 310,
+    "name": "鸿26086-1",
+    "category": "鸿b",
+    "topCategory": "鸿b",
+    "subCategory": "",
+    "imgIndex": 310,
+    "price": "139元",
+    "special_price": "",
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E9%B8%BFb/%E9%B8%BF26086-1-139.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/%E9%B8%BFb/%E9%B8%BF26086-1-139.webp",
+    "mtime": 1791880838.6310327,
+    "badge": "new"
   },
   {
     "id": 1,
@@ -3635,26 +3947,12 @@
     "badge": ""
   },
   {
-    "id": 78,
-    "name": "203黑白",
-    "category": "puma",
-    "topCategory": "aj",
-    "subCategory": "puma",
-    "imgIndex": 78,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/puma/203%E9%BB%91%E7%99%BD-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/puma/203%E9%BB%91%E7%99%BD-169.webp",
-    "mtime": 1794312657.4769173,
-    "badge": "hot"
-  },
-  {
-    "id": 79,
+    "id": 83,
     "name": "8902黑色",
     "category": "puma",
     "topCategory": "aj",
     "subCategory": "puma",
-    "imgIndex": 79,
+    "imgIndex": 83,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/puma/8902%E9%BB%91%E8%89%B2-169.webp",
@@ -3663,12 +3961,12 @@
     "badge": ""
   },
   {
-    "id": 80,
+    "id": 84,
     "name": "8902白兰",
     "category": "puma",
     "topCategory": "aj",
     "subCategory": "puma",
-    "imgIndex": 80,
+    "imgIndex": 84,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/puma/8902%E7%99%BD%E5%85%B0-169.webp",
@@ -3677,12 +3975,12 @@
     "badge": ""
   },
   {
-    "id": 202,
+    "id": 206,
     "name": "5199黑白",
     "category": "亚瑟",
     "topCategory": "aj",
     "subCategory": "亚瑟",
-    "imgIndex": 202,
+    "imgIndex": 206,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%BA%9A%E7%91%9F/5199%E9%BB%91%E7%99%BD-169.webp",
@@ -3691,12 +3989,12 @@
     "badge": ""
   },
   {
-    "id": 203,
+    "id": 207,
     "name": "5199米黑金",
     "category": "亚瑟",
     "topCategory": "aj",
     "subCategory": "亚瑟",
-    "imgIndex": 203,
+    "imgIndex": 207,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%BA%9A%E7%91%9F/5199%E7%B1%B3%E9%BB%91%E9%87%91-159.webp",
@@ -3705,12 +4003,12 @@
     "badge": ""
   },
   {
-    "id": 204,
+    "id": 208,
     "name": "5199米粉",
     "category": "亚瑟",
     "topCategory": "aj",
     "subCategory": "亚瑟",
-    "imgIndex": 204,
+    "imgIndex": 208,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%BA%9A%E7%91%9F/5199%E7%B1%B3%E7%B2%89-169.webp",
@@ -3719,12 +4017,12 @@
     "badge": ""
   },
   {
-    "id": 207,
+    "id": 211,
     "name": "8802芝士桃桃",
     "category": "小空军",
     "topCategory": "aj",
     "subCategory": "小空军",
-    "imgIndex": 207,
+    "imgIndex": 211,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E5%B0%8F%E7%A9%BA%E5%86%9B/8802%E8%8A%9D%E5%A3%AB%E6%A1%83%E6%A1%83-159.webp",
@@ -3733,12 +4031,12 @@
     "badge": ""
   },
   {
-    "id": 208,
+    "id": 212,
     "name": "8802白紫",
     "category": "小空军",
     "topCategory": "aj",
     "subCategory": "小空军",
-    "imgIndex": 208,
+    "imgIndex": 212,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E5%B0%8F%E7%A9%BA%E5%86%9B/8802%E7%99%BD%E7%B4%AB-159.webp",
@@ -3747,12 +4045,12 @@
     "badge": ""
   },
   {
-    "id": 209,
+    "id": 213,
     "name": "8802甜心女大",
     "category": "小空军",
     "topCategory": "aj",
     "subCategory": "小空军",
-    "imgIndex": 209,
+    "imgIndex": 213,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E5%B0%8F%E7%A9%BA%E5%86%9B/8802%E7%94%9C%E5%BF%83%E5%A5%B3%E5%A4%A7-159.webp",
@@ -3761,12 +4059,12 @@
     "badge": ""
   },
   {
-    "id": 224,
+    "id": 228,
     "name": "kt2-1白橙",
     "category": "开拓者",
     "topCategory": "aj",
     "subCategory": "开拓者",
-    "imgIndex": 224,
+    "imgIndex": 228,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E5%BC%80%E6%8B%93%E8%80%85/kt2-1%E7%99%BD%E6%A9%99-159.webp",
@@ -3775,12 +4073,12 @@
     "badge": ""
   },
   {
-    "id": 225,
+    "id": 229,
     "name": "2956白黑",
     "category": "开拓者",
     "topCategory": "aj",
     "subCategory": "开拓者",
-    "imgIndex": 225,
+    "imgIndex": 229,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E5%BC%80%E6%8B%93%E8%80%85/2956%E7%99%BD%E9%BB%91-159.webp",
@@ -3789,12 +4087,12 @@
     "badge": ""
   },
   {
-    "id": 226,
+    "id": 230,
     "name": "2956白红",
     "category": "开拓者",
     "topCategory": "aj",
     "subCategory": "开拓者",
-    "imgIndex": 226,
+    "imgIndex": 230,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E5%BC%80%E6%8B%93%E8%80%85/2956%E7%99%BD%E7%BA%A2-159.webp",
@@ -3803,12 +4101,12 @@
     "badge": ""
   },
   {
-    "id": 239,
+    "id": 243,
     "name": "飞h001-1绿",
     "category": "空军",
     "topCategory": "aj",
     "subCategory": "空军",
-    "imgIndex": 239,
+    "imgIndex": 243,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E7%A9%BA%E5%86%9B/%E9%A3%9Eh001-1%E7%BB%BF-169.webp",
@@ -3817,12 +4115,12 @@
     "badge": ""
   },
   {
-    "id": 240,
+    "id": 244,
     "name": "s233黑白豹纹",
     "category": "空军",
     "topCategory": "aj",
     "subCategory": "空军",
-    "imgIndex": 240,
+    "imgIndex": 244,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E7%A9%BA%E5%86%9B/s233%E9%BB%91%E7%99%BD%E8%B1%B9%E7%BA%B9-169.webp",
@@ -3831,12 +4129,12 @@
     "badge": ""
   },
   {
-    "id": 241,
+    "id": 245,
     "name": "s233深蓝豹纹",
     "category": "空军",
     "topCategory": "aj",
     "subCategory": "空军",
-    "imgIndex": 241,
+    "imgIndex": 245,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E7%A9%BA%E5%86%9B/s233%E6%B7%B1%E8%93%9D%E8%B1%B9%E7%BA%B9-169.webp",
@@ -3845,12 +4143,12 @@
     "badge": ""
   },
   {
-    "id": 257,
+    "id": 261,
     "name": "h029绿",
     "category": "运动款",
     "topCategory": "aj",
     "subCategory": "运动款",
-    "imgIndex": 257,
+    "imgIndex": 261,
     "price": "129元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E8%BF%90%E5%8A%A8%E6%AC%BE/h029%E7%BB%BF-129.webp",
@@ -3859,12 +4157,12 @@
     "badge": ""
   },
   {
-    "id": 258,
+    "id": 262,
     "name": "h028白橙",
     "category": "运动款",
     "topCategory": "aj",
     "subCategory": "运动款",
-    "imgIndex": 258,
+    "imgIndex": 262,
     "price": "129元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E8%BF%90%E5%8A%A8%E6%AC%BE/h028%E7%99%BD%E6%A9%99-129.webp",
@@ -3873,12 +4171,12 @@
     "badge": ""
   },
   {
-    "id": 259,
+    "id": 263,
     "name": "1666黑白",
     "category": "运动款",
     "topCategory": "aj",
     "subCategory": "运动款",
-    "imgIndex": 259,
+    "imgIndex": 263,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E8%BF%90%E5%8A%A8%E6%AC%BE/1666%E9%BB%91%E7%99%BD-159.webp",
@@ -3887,12 +4185,12 @@
     "badge": ""
   },
   {
-    "id": 264,
+    "id": 268,
     "name": "潮11928",
     "category": "潮ng",
     "topCategory": "潮ng",
     "subCategory": "",
-    "imgIndex": 264,
+    "imgIndex": 268,
     "price": "219元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E6%BD%AEng/%E6%BD%AE11928-219.webp",
@@ -3901,12 +4199,12 @@
     "badge": ""
   },
   {
-    "id": 265,
+    "id": 269,
     "name": "潮w8822",
     "category": "潮rez",
     "topCategory": "潮rez",
     "subCategory": "",
-    "imgIndex": 265,
+    "imgIndex": 269,
     "price": "79元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E6%BD%AErez/%E6%BD%AEw8822-79.webp",
@@ -3915,12 +4213,12 @@
     "badge": "hot"
   },
   {
-    "id": 266,
+    "id": 270,
     "name": "潮856",
     "category": "潮rez",
     "topCategory": "潮rez",
     "subCategory": "",
-    "imgIndex": 266,
+    "imgIndex": 270,
     "price": "79元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E6%BD%AErez/%E6%BD%AE856-79.webp",
@@ -3929,12 +4227,12 @@
     "badge": ""
   },
   {
-    "id": 267,
+    "id": 271,
     "name": "y107",
     "category": "潮rez",
     "topCategory": "潮rez",
     "subCategory": "",
-    "imgIndex": 267,
+    "imgIndex": 271,
     "price": "79元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E6%BD%AErez/y107-79.webp",
@@ -3943,12 +4241,12 @@
     "badge": ""
   },
   {
-    "id": 282,
+    "id": 286,
     "name": "回力6012",
     "category": "回力",
     "topCategory": "自z",
     "subCategory": "回力",
-    "imgIndex": 282,
+    "imgIndex": 286,
     "price": "129元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E8%87%AAz/%E5%9B%9E%E5%8A%9B/%E5%9B%9E%E5%8A%9B6012-129.webp",
@@ -3957,12 +4255,12 @@
     "badge": ""
   },
   {
-    "id": 283,
+    "id": 287,
     "name": "回力5697",
     "category": "回力",
     "topCategory": "自z",
     "subCategory": "回力",
-    "imgIndex": 283,
+    "imgIndex": 287,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E8%87%AAz/%E5%9B%9E%E5%8A%9B/%E5%9B%9E%E5%8A%9B5697-159.webp",
@@ -3971,12 +4269,12 @@
     "badge": ""
   },
   {
-    "id": 284,
+    "id": 288,
     "name": "m602",
     "category": "皮鞋",
     "topCategory": "自z",
     "subCategory": "皮鞋",
-    "imgIndex": 284,
+    "imgIndex": 288,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E8%87%AAz/%E7%9A%AE%E9%9E%8B/m602-159.webp",
@@ -3985,12 +4283,12 @@
     "badge": ""
   },
   {
-    "id": 285,
+    "id": 289,
     "name": "m601",
     "category": "皮鞋",
     "topCategory": "自z",
     "subCategory": "皮鞋",
-    "imgIndex": 285,
+    "imgIndex": 289,
     "price": "159元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E8%87%AAz/%E7%9A%AE%E9%9E%8B/m601-159.webp",
@@ -3999,12 +4297,12 @@
     "badge": ""
   },
   {
-    "id": 286,
+    "id": 290,
     "name": "自9869",
     "category": "自z",
     "topCategory": "自z",
     "subCategory": "",
-    "imgIndex": 286,
+    "imgIndex": 290,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E8%87%AAz/%E8%87%AA9869-169.webp",
@@ -4013,12 +4311,12 @@
     "badge": ""
   },
   {
-    "id": 287,
+    "id": 291,
     "name": "自8101",
     "category": "自z",
     "topCategory": "自z",
     "subCategory": "",
-    "imgIndex": 287,
+    "imgIndex": 291,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E8%87%AAz/%E8%87%AA8101-169.webp",
@@ -4027,12 +4325,12 @@
     "badge": ""
   },
   {
-    "id": 288,
+    "id": 292,
     "name": "自805",
     "category": "自z",
     "topCategory": "自z",
     "subCategory": "",
-    "imgIndex": 288,
+    "imgIndex": 292,
     "price": "169元",
     "special_price": "",
     "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/%E8%87%AAz/%E8%87%AA805-169.webp",
@@ -4041,200 +4339,18 @@
     "badge": ""
   },
   {
-    "id": 4,
-    "name": "8020白兰联名",
-    "category": "312",
+    "id": 115,
+    "name": "j806深蓝世纪",
+    "category": "乔一",
     "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 4,
-    "price": "189元",
+    "subCategory": "乔一",
+    "imgIndex": 115,
+    "price": "159元",
     "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/8020%E7%99%BD%E5%85%B0%E8%81%94%E5%90%8D-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/8020%E7%99%BD%E5%85%B0%E8%81%94%E5%90%8D-189.webp",
-    "mtime": 1789984010.0457244,
-    "badge": ""
-  },
-  {
-    "id": 5,
-    "name": "335白黑红",
-    "category": "312",
-    "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 5,
-    "price": "189元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/335%E7%99%BD%E9%BB%91%E7%BA%A2-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/335%E7%99%BD%E9%BB%91%E7%BA%A2-189.webp",
-    "mtime": 1789984009.7777536,
-    "badge": ""
-  },
-  {
-    "id": 6,
-    "name": "335白黑紫",
-    "category": "312",
-    "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 6,
-    "price": "189元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/335%E7%99%BD%E9%BB%91%E7%B4%AB-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/335%E7%99%BD%E9%BB%91%E7%B4%AB-189.webp",
-    "mtime": 1789984009.5177152,
-    "badge": ""
-  },
-  {
-    "id": 7,
-    "name": "329白藏青",
-    "category": "312",
-    "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 7,
-    "price": "189元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/329%E7%99%BD%E8%97%8F%E9%9D%92-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/329%E7%99%BD%E8%97%8F%E9%9D%92-189.webp",
-    "mtime": 1789984009.2661672,
-    "badge": ""
-  },
-  {
-    "id": 8,
-    "name": "312白橙黑",
-    "category": "312",
-    "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 8,
-    "price": "189元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/312%E7%99%BD%E6%A9%99%E9%BB%91-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/312%E7%99%BD%E6%A9%99%E9%BB%91-189.webp",
-    "mtime": 1789984008.996846,
-    "badge": ""
-  },
-  {
-    "id": 9,
-    "name": "312海军蓝",
-    "category": "312",
-    "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 9,
-    "price": "189元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/312%E6%B5%B7%E5%86%9B%E8%93%9D-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/312%E6%B5%B7%E5%86%9B%E8%93%9D-189.webp",
-    "mtime": 1789984008.7232592,
-    "badge": ""
-  },
-  {
-    "id": 10,
-    "name": "2628黑烟灰",
-    "category": "312",
-    "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 10,
-    "price": "189元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/2628%E9%BB%91%E7%83%9F%E7%81%B0-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/2628%E9%BB%91%E7%83%9F%E7%81%B0-189.webp",
-    "mtime": 1789984008.4350634,
-    "badge": ""
-  },
-  {
-    "id": 11,
-    "name": "2510蓝爆裂",
-    "category": "312",
-    "topCategory": "aj",
-    "subCategory": "312",
-    "imgIndex": 11,
-    "price": "189元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/312/2510%E8%93%9D%E7%88%86%E8%A3%82-189.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/312/2510%E8%93%9D%E7%88%86%E8%A3%82-189.webp",
-    "mtime": 1789984008.1725223,
-    "badge": ""
-  },
-  {
-    "id": 17,
-    "name": "f168黑生胶",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 17,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/f168%E9%BB%91%E7%94%9F%E8%83%B6-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/f168%E9%BB%91%E7%94%9F%E8%83%B6-169.webp",
-    "mtime": 1790000234.014115,
-    "badge": ""
-  },
-  {
-    "id": 18,
-    "name": "8819黑色",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 18,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E9%BB%91%E8%89%B2-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E9%BB%91%E8%89%B2-169.webp",
-    "mtime": 1790000233.4694574,
-    "badge": "hot"
-  },
-  {
-    "id": 19,
-    "name": "8819荼蘼盛开",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 19,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E8%8D%BC%E8%98%BC%E7%9B%9B%E5%BC%80-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E8%8D%BC%E8%98%BC%E7%9B%9B%E5%BC%80-169.webp",
-    "mtime": 1790000232.900884,
-    "badge": ""
-  },
-  {
-    "id": 20,
-    "name": "8819粉屿星",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 20,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E7%B2%89%E5%B1%BF%E6%98%9F-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E7%B2%89%E5%B1%BF%E6%98%9F-169.webp",
-    "mtime": 1790000232.3707125,
-    "badge": ""
-  },
-  {
-    "id": 21,
-    "name": "8819白黑金",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 21,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E7%99%BD%E9%BB%91%E9%87%91-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E7%99%BD%E9%BB%91%E9%87%91-169.webp",
-    "mtime": 1790000231.8192978,
-    "badge": "hot"
-  },
-  {
-    "id": 22,
-    "name": "8819白金",
-    "category": "adidas",
-    "topCategory": "aj",
-    "subCategory": "adidas",
-    "imgIndex": 22,
-    "price": "169元",
-    "special_price": "",
-    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/adidas/8819%E7%99%BD%E9%87%91-169.webp",
-    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/adidas/8819%E7%99%BD%E9%87%91-169.webp",
-    "mtime": 1790000231.313165,
-    "badge": ""
+    "image": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/images/aj/%E4%B9%94%E4%B8%80/j806%E6%B7%B1%E8%93%9D%E4%B8%96%E7%BA%AA-159.webp",
+    "thumb": "https://workbuddy-d5g0sqo2r36ca45b3-1253831416.tcloudbaseapp.com/thumbs/aj/%E4%B9%94%E4%B8%80/j806%E6%B7%B1%E8%93%9D%E4%B8%96%E7%BA%AA-159.webp",
+    "mtime": 1794619512.473008,
+    "badge": "new"
   }
 ];
     /* AJ5 SIZES PATCH INLINE START */
@@ -4248,7 +4364,7 @@
     /* AJ5 SIZES PATCH INLINE END */
     /* AJ5 SIZE GRID PATCH INLINE START */
     (function(){
-      var GRID_MAP = {"12":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"call","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"13":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"14":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"15":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"16":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"36":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"37":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"40":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"41":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"52":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"55":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"call","39":"call","40":"call","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"90":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"call","42":"call","43":"call"},"extra":[],"note":""},"91":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"call","41":"call","42":"call","43":"call"},"extra":[],"note":""},"105":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"106":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"107":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"108":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"109":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"110":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"111":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"112":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"113":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"114":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"call","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"115":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"116":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"201":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"stock","40":"stock","41":"call","42":"stock","43":"stock"},"extra":[],"note":""},"263":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"304":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"305":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"306":{"codes":["36","37","38","39"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock"},"extra":[],"note":""},"307":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"42":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"call"},"extra":[],"note":""},"53":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"92":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"none","38":"stock","39":"stock","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"1":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"2":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"stock","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"3":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"78":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"stock","38":"stock","39":"stock","40":"call","41":"call","42":"stock","43":"call"},"extra":[],"note":""},"79":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"80":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"202":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"203":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"stock","40":"stock","41":"call","42":"call","43":"call"},"extra":[],"note":""},"204":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"stock","38":"stock","39":"call","40":"call","41":"call","42":"call","43":"call"},"extra":[],"note":""},"207":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"208":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"209":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"224":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"stock","38":"call","39":"call","40":"stock","41":"stock","42":"stock","43":"none"},"extra":[],"note":""},"225":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"226":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"call","40":"stock","41":"stock","42":"stock","43":"none"},"extra":[],"note":""},"239":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"none","39":"none","40":"stock","41":"none","42":"none","43":"none"},"extra":[],"note":""},"240":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"stock","40":"stock","41":"none","42":"none","43":"none"},"extra":[],"note":""},"241":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"stock","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"257":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"none","39":"none","40":"stock","41":"none","42":"none","43":"none"},"extra":[],"note":""},"258":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"259":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"stock","38":"call","39":"call","40":"stock","41":"call","42":"stock","43":"none"},"extra":[],"note":""},"264":{"codes":["38","39","40","41","42"],"cells":{"38":"call","39":"stock","40":"call","41":"stock","42":"call"},"extra":[],"note":""},"265":{"codes":["35","36","37","38","39"],"cells":{"35":"stock","36":"stock","37":"stock","38":"stock","39":"stock"},"extra":[],"note":""},"266":{"codes":["35","36","37","38"],"cells":{"35":"call","36":"stock","37":"stock","38":"stock"},"extra":[],"note":""},"267":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"282":{"codes":["38","39","40","41","42","43"],"cells":{"38":"call","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"283":{"codes":["39","40","41","42","43"],"cells":{"39":"call","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"284":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"285":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"286":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"287":{"codes":["39","40","41","42"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock"},"extra":[],"note":""},"288":{"codes":["38","39","40","41","42","43"],"cells":{"38":"call","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"4":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"call","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"5":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"6":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"7":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"8":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"call","41":"call","42":"call","43":"stock"},"extra":[],"note":""},"9":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"call","40":"call","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"10":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"stock","38":"call","39":"call","40":"call","41":"call","42":"call","43":"stock"},"extra":[],"note":""},"11":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"call","39":"call","40":"call","41":"call","42":"stock","43":"none"},"extra":[],"note":""},"17":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"stock","39":"stock","40":"stock","41":"call","42":"stock","43":"stock"},"extra":[],"note":""},"18":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"19":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"none","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"20":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"21":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":["44"],"note":""},"22":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"none"},"extra":[],"note":""}};
+      var GRID_MAP = {"12":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"13":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"14":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"15":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"16":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"17":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"18":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"19":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"20":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"44":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"45":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"56":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"59":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"call","39":"call","40":"call","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"94":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"109":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"110":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"call","41":"call","42":"stock","43":"call"},"extra":[],"note":""},"111":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"112":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"113":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"114":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"22":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"25":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":["44"],"note":""},"33":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"35":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"52":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"70":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"none","39":"none","40":"none","41":"none","42":"stock","43":"none"},"extra":[],"note":""},"76":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"78":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"79":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"call","39":"call","40":"stock","41":"call","42":"stock","43":"stock"},"extra":[],"note":""},"80":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"call","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"82":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"call","42":"call","43":"call"},"extra":[],"note":""},"103":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"126":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"136":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"call","43":"stock"},"extra":[],"note":""},"137":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"call","43":"stock"},"extra":[],"note":""},"150":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"154":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"call","40":"stock","41":"stock","42":"stock","43":"none"},"extra":[],"note":""},"155":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"call","42":"stock","43":"stock"},"extra":[],"note":""},"161":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"none"},"extra":[],"note":""},"181":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"none","39":"stock","40":"none","41":"none","42":"stock","43":"stock"},"extra":[],"note":""},"46":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"call"},"extra":[],"note":""},"57":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"95":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"call","41":"call","42":"call","43":"call"},"extra":[],"note":""},"96":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"none","38":"stock","39":"stock","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"267":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"308":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"309":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"310":{"codes":["36","37","38","39"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock"},"extra":[],"note":""},"1":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"2":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"stock","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"3":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"call","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"83":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"84":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"206":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"207":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"stock","40":"stock","41":"call","42":"call","43":"call"},"extra":[],"note":""},"208":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"stock","38":"stock","39":"call","40":"call","41":"call","42":"call","43":"call"},"extra":[],"note":""},"211":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"call","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"212":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"call","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"213":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"228":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"none"},"extra":[],"note":""},"229":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"none","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"230":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"call","40":"stock","41":"stock","42":"stock","43":"none"},"extra":[],"note":""},"243":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"none","39":"none","40":"stock","41":"none","42":"none","43":"none"},"extra":[],"note":""},"244":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"stock","40":"call","41":"none","42":"none","43":"none"},"extra":[],"note":""},"245":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"none","37":"none","38":"stock","39":"stock","40":"none","41":"none","42":"none","43":"none"},"extra":[],"note":""},"261":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"262":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"263":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"call","37":"stock","38":"call","39":"call","40":"stock","41":"call","42":"stock","43":"none"},"extra":[],"note":""},"268":{"codes":["38","39","40","41","42"],"cells":{"38":"call","39":"stock","40":"call","41":"stock","42":"call"},"extra":[],"note":""},"269":{"codes":["35","36","37","38","39"],"cells":{"35":"stock","36":"stock","37":"stock","38":"stock","39":"stock"},"extra":[],"note":""},"270":{"codes":["35","36","37","38"],"cells":{"35":"call","36":"stock","37":"stock","38":"stock"},"extra":[],"note":""},"271":{"codes":[],"cells":{},"extra":[],"note":"尺码信息建档中"},"286":{"codes":["38","39","40","41","42","43"],"cells":{"38":"call","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"287":{"codes":["39","40","41","42","43"],"cells":{"39":"call","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"288":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"289":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"call"},"extra":[],"note":""},"290":{"codes":["39","40","41","42","43"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""},"291":{"codes":["39","40","41","42"],"cells":{"39":"stock","40":"stock","41":"stock","42":"stock"},"extra":[],"note":""},"292":{"codes":["38","39","40","41","42","43"],"cells":{"38":"call","39":"stock","40":"stock","41":"stock","42":"call","43":"call"},"extra":[],"note":""},"115":{"codes":["36","37","38","39","40","41","42","43"],"cells":{"36":"stock","37":"stock","38":"stock","39":"stock","40":"stock","41":"stock","42":"stock","43":"stock"},"extra":[],"note":""}};
       shoes.forEach(function(s){
         var v = GRID_MAP[s.id];
         if (v) s.sizeGrid = v;
@@ -4348,11 +4464,9 @@
         /* AJ5 SIZE GRID PATCH REFRESH END */
         if (currentSearchTerm) {
           performSearch(searchInput.value);
-        } else if (currentCategory !== 'all') {
-          renderGallery(currentCategory);
         } else {
-          const box = document.getElementById('loadMoreContainer');
-          if (box) box.style.display = displayCount < filteredShoes.length ? 'block' : 'none';
+          /* 全量数据到位后重排一次：让「20 新款 + 20 热销」优先顺序覆盖整份清单 */
+          renderGallery();
         }
         console.log('[aj5] 全量数据就绪：' + shoes.length + ' 件');
       } catch (e) {
@@ -4611,6 +4725,15 @@
     const gallery = document.getElementById('gallery');      // 图片展示区容器
     const modal = document.getElementById('modal');         // 弹窗
     const modalImage = document.getElementById('modalImage'); // 弹窗里的大图
+    // 显示上脚图时，点一下大图切回鞋款图（再点尺码格会重新显示上脚图）
+    modalImage.addEventListener('click', function () {
+      if (this.dataset.onfoot && this.dataset.normalSrc) {
+        this.src = this.dataset.normalSrc;
+        this.dataset.onfoot = '';
+        this.title = '点击图片查看上脚图';
+      }
+    });
+    modalImage.style.cursor = 'pointer';
     const modalName = document.getElementById('modalName');  // 弹窗里的名称
     const modalBadge = document.getElementById('modalBadge'); // 弹窗里的角标（新款/热销）
     const modalPrice = document.getElementById('modalPrice'); // 弹窗里的价格
@@ -4631,9 +4754,32 @@
     */
     // 事件委托：卡片点击（只需绑定一次，不需要每次重新绑定）
     gallery.addEventListener('click', (e) => {
+      // 款名前的类目标签：直接切到该类目，不打开商品详情
+      const catLink = e.target.closest('.card-cat-link');
+      if (catLink) {
+        e.preventDefault(); e.stopPropagation();
+        switchCategory(catLink.dataset.top, catLink.dataset.sub, catLink.textContent.trim());
+        return;
+      }
       const card = e.target.closest('.card');
       if (card) {
+        const sizeCell = e.target.closest('.card-sizes .szg-cell');
+        // 「无此码」灰显，不接点击
+        if (sizeCell && sizeCell.classList.contains('szg-none')) return;
+        const sizeCode = sizeCell ? sizeCell.getAttribute('data-code') : '';
         openModal(parseInt(card.dataset.id));
+        if (sizeCode) {
+          // aj 按码段换上脚图（女士位暂用占位图），并高亮该码
+          showOnfootForSize(shoes.find(s => s.id === parseInt(card.dataset.id)), sizeCode);
+          setTimeout(function () { focusSizeInModal(sizeCode); }, 80);
+        } else if (e.target.closest('.card-sizes, .card-size-entry')) {
+          setTimeout(function () {
+            const box = document.getElementById('modalSizes');
+            if (box && box.style.display !== 'none') {
+              box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 80);
+        }
       }
     });
 
@@ -4645,6 +4791,22 @@
       let base;
       if (currentTop === 'all') {
         base = shoes;                                   // 全部
+        /* 首页默认排序（老板 2026-11-21 口径）：先 20 款新款 → 再 20 款热销 → 其余按原顺序。
+           仅在「全部 + 无搜索」时生效，分类页 / 搜索结果保持原顺序。 */
+        if (!currentSearchTerm) {
+          const frontSeen = new Set();
+          const front = [];
+          ['new', 'hot'].forEach(function (b) {
+            let n = 0;
+            for (const s of base) {
+              if (n >= 20) break;
+              if (s && s.badge === b && !frontSeen.has(s.id)) {
+                front.push(s); frontSeen.add(s.id); n += 1;
+              }
+            }
+          });
+          base = front.concat(base.filter(function (s) { return !frontSeen.has(s.id); }));
+        }
       } else {
         base = shoes.filter(s => {
           if (s.topCategory !== currentTop) return false;
@@ -4705,11 +4867,11 @@
           ${cardBadge(shoe, price)}${newBadge(shoe)}${hotBadge(shoe)}
           <img class="card-image" src="${getShoeThumb(shoe)}" alt="${shoe.name}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async" onerror="imgFallback(this)">
           <div class="card-info">
-            <h3 class="card-name">${shoe.name}</h3>
+            <div class="card-title-line">${cardCatLink(shoe)}<h3 class="card-name">${shoe.name}</h3></div>
             <p class="card-price">
               ${priceHTML(price)}
             </p>
-            <span class="card-category">${shoe.category}</span>
+            ${cardSizeGrid(shoe)}
           </div>
         </div>
       `;
@@ -4758,14 +4920,18 @@
       const shoe = shoes.find(s => s.id === id);
       if (!shoe) return;  // 没找到就退出
 
-      // 使用大图路径
+      // 使用大图路径（记下鞋款原图，显示上脚图后点图可切回）
       modalImage.dataset.fallback = '';
       modalImage.onerror = function () { imgFallback(this); };
-      modalImage.src = getShoeImage(shoe);
+      var normalSrc = getShoeImage(shoe);
+      modalImage.dataset.normalSrc = normalSrc;
+      modalImage.dataset.onfoot = '';
+      modalImage.title = '';
+      modalImage.src = normalSrc;
       modalName.textContent = shoe.name;      // 设置名称文字
       // 名称后跟随新款/热销角标（与卡片一致）
       modalBadge.innerHTML = shoe.badge === 'new'
-        ? '<span class="card-badge card-badge--new">新款</span>'
+        ? '<span class="card-badge card-badge--new"><em class="corner-text">新款</em></span>'
         : (shoe.badge === 'hot' ? '<span class="card-badge card-badge--topsell">热销</span>' : '');
 
       // 价格：统一走价格引擎（AJ 显示零售价 + 特惠价129；非 aj 平时只显示零售价、特惠期显示原价+节日特惠价）
@@ -5366,10 +5532,77 @@
     })();
 
 
+    /* 款名前的类目标签（老板 2026-11-21）：外观沿用原类目，点击直接切到该类目 */
+    function cardCatLink(shoe) {
+      var cat = shoe && (shoe.category || shoe.subCategory);
+      if (!cat) return '';
+      var top = (shoe && shoe.topCategory) || 'all';
+      var sub = (shoe && shoe.subCategory) || cat;
+      return '<span class="card-cat-link" role="button" tabindex="0" data-top="' + top +
+             '" data-sub="' + sub + '">' + cat + '</span>';
+    }
+
+    /* 卡片内尺码区（老板 2026-11-21）：不显示标题，每格带 data-code 供单码点击进入 */
+    function cardSizeGrid(shoe) {
+      const g = shoe && shoe.sizeGrid;
+      if (!g) return '';
+      if (g.note) {
+        return '<div class="card-sizes"><div class="szg-note">' + g.note + '</div></div>';
+      }
+      const codes = Array.isArray(g.codes) ? g.codes : [];
+      if (!codes.length) return '';
+      const cells = g.cells || {};
+      const cn = { stock: '有货', call: '调货', none: '无此码' };
+      const cellsHtml = codes.map(function (code) {
+        const st = cells[code] || 'none';
+        const cls = st === 'stock' ? 'szg-stock' : (st === 'call' ? 'szg-call' : 'szg-none');
+        return '<div class="szg-cell ' + cls + '" data-code="' + code + '"><span class="szg-code">' + code +
+               '</span><span class="szg-state">' + (cn[st] || '无此码') + '</span></div>';
+      }).join('');
+      return '<div class="card-sizes"><div class="szg-grid">' + cellsHtml + '</div></div>';
+    }
+
+    /* 点尺码按码段换弹窗主图（老板 2026-11-21）：只 aj 生效；女士位先占位 */
+    function showOnfootForSize(shoe, code) {
+      if (!shoe || shoe.topCategory !== 'aj') return;
+      var g = shoe.sizeGrid || {};
+      var codes = (Array.isArray(g.codes) ? g.codes : [])
+        .map(function (x) { return parseInt(x, 10); })
+        .filter(function (x) { return !isNaN(x); });
+      if (!codes.length) return;
+      var lo = Math.min.apply(null, codes), hi = Math.max.apply(null, codes);
+      var n = parseInt(code, 10);
+      var gender = '';
+      if (lo >= 36 && hi <= 40) gender = 'women';
+      else if (lo >= 39 && hi <= 43) gender = 'men';
+      else if (lo <= 36 && hi >= 43) gender = (n >= 36 && n <= 38) ? 'women' : 'men';
+      if (!gender) return;
+      modalImage.src = (gender === 'women') ? 'onfoot_women_placeholder.webp' : 'onfoot_men.webp';
+      modalImage.dataset.onfoot = gender;
+      modalImage.title = '点击图片切回鞋款图';
+    }
+
+    /* 点卡片上单个尺码 → 打开详情后高亮弹窗里对应码，并滚到该格 */
+    function focusSizeInModal(code) {
+      const box = document.getElementById('modalSizes');
+      if (!box || !code) return;
+      let picked = null;
+      box.querySelectorAll('.szg-cell').forEach(function (cell) {
+        const c = cell.querySelector('.szg-code');
+        const hit = !!c && String(c.textContent).trim() === String(code);
+        cell.classList.toggle('szg-picked', hit);
+        if (hit) picked = cell;
+      });
+      setTimeout(function () {
+        if (picked) picked.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else if (box.style.display !== 'none') box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
     /* 新款角标：数据层 badges.json 标记 badge=new（create_at 最新30款），兼容旧 isNew */
     function newBadge(shoe) {
       if (shoe && (shoe.badge === 'new' || shoe.isNew)) {
-        return '<span class="card-badge card-badge--new">新款</span>';
+        return '<span class="card-badge card-badge--new"><em class="corner-text">新款</em></span>';
       }
       return '';
     }
